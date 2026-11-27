@@ -23,12 +23,20 @@
       background: var(--brand); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
     .how strong { display: block; margin-bottom: 4px; }
     .how p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-    .smartscreen { margin-top: 10px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13px; max-width: 420px; }
-    .smartscreen .bar { background: #0a63c9; color: #fff; padding: 12px 14px; }
-    .smartscreen .bar b { display: block; font-size: 15px; margin-bottom: 6px; }
-    .smartscreen .bar u { cursor: default; }
-    .smartscreen .foot { background: #0a63c9; padding: 0 14px 12px; text-align: right; }
-    .smartscreen .foot span { display: inline-block; border: 1px solid #fff; color: #fff; padding: 4px 16px; }
+    .ss-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; align-items: stretch; }
+    .ss-step { flex: 1 1 260px; min-width: 0; }
+    .ss-cap { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .smartscreen { position: relative; background: #0a63c9; color: #fff; font-size: 12.5px; line-height: 1.55;
+      padding: 16px 16px 14px; min-height: 230px; display: flex; flex-direction: column; border-radius: 4px; }
+    .smartscreen .x { position: absolute; top: 8px; right: 10px; border: 1px solid rgba(255,255,255,.7); width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; }
+    .smartscreen .t { font-size: 20px; font-weight: 300; margin: 2px 0 12px; }
+    .smartscreen .more { text-decoration: underline; margin-top: 10px; }
+    .smartscreen .kv { margin-top: 12px; display: grid; grid-template-columns: 48px 1fr; row-gap: 2px; }
+    .smartscreen .btns { margin-top: auto; padding-top: 16px; display: flex; gap: 8px; justify-content: flex-end; }
+    .smartscreen .btns span { border: 1px solid #fff; padding: 5px 14px; background: #0a63c9; }
+    .smartscreen .btns span.go { background: #fff; color: #0a63c9; font-weight: 700; }
+    .smartscreen .hl { outline: 3px solid #ffd54a; outline-offset: 3px; border-radius: 2px; }
     h2.sec { font-size: 20px; margin: 40px 0 14px; }
   </style>
 </head>
@@ -60,10 +68,23 @@
         <p>받은 파일(Quantrea-X-Replay-Setup.exe)을 더블클릭해 실행하세요.</p></li>
       <li class="card"><strong>'Windows의 PC 보호' 창이 뜨면 [추가 정보] → [실행]</strong>
         <p>새로 나온 프로그램이라 Windows가 처음 한 번 확인 창을 띄울 수 있습니다. 아래처럼 <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르면 됩니다.</p>
-        <div class="smartscreen" aria-hidden="true">
-          <div class="bar"><b>Windows의 PC 보호</b>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.<br /><u>추가 정보</u></div>
-          <div class="foot"><span>실행</span></div>
-        </div></li>
+        <div class="ss-row" aria-hidden="true">
+          <div class="ss-step"><div class="ss-cap">① 처음 뜨는 창 — [추가 정보] 클릭</div>
+            <div class="smartscreen"><span class="x">✕</span>
+              <div class="t">Windows의 PC 보호</div>
+              Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다. 이 앱을 실행하면 PC가 위험에 노출될 수 있습니다.
+              <div><span class="more hl">추가 정보</span></div>
+              <div class="btns"><span>실행 안 함</span></div>
+            </div></div>
+          <div class="ss-step"><div class="ss-cap">② 바뀐 창 — [실행] 클릭</div>
+            <div class="smartscreen"><span class="x">✕</span>
+              <div class="t">Windows의 PC 보호</div>
+              Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다. 이 앱을 실행하면 PC가 위험에 노출될 수 있습니다.
+              <div class="kv"><span>앱:</span><span>Quantrea-X-Replay-Setup.exe</span><span>게시자:</span><span>알 수 없는 게시자</span></div>
+              <div class="btns"><span class="go hl">실행</span><span>실행 안 함</span></div>
+            </div></div>
+        </div>
+        <p style="margin-top:10px">'알 수 없는 게시자'는 아직 Windows 인증서를 붙이지 않은 새 프로그램이라는 뜻입니다. 정식 출시 전에 인증서를 붙일 예정입니다.</p></li>
       <li class="card"><strong>[다음]을 눌러 설치를 마칩니다</strong>
         <p>설치 위치는 바꾸지 않아도 됩니다. 관리자 권한은 필요 없습니다.</p></li>
       <li class="card"><strong>회원가입 · 이메일 인증</strong>
