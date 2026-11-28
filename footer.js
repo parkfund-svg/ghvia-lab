@@ -8,9 +8,9 @@ document.querySelectorAll('[data-wadiz]').forEach((a) => {
     a.target = '_blank';
     a.rel = 'noopener';
   } else {
-    a.href = '#reward';
+    a.href = '#news';
     a.classList.add('soon');
-    if (a.dataset.wadiz === 'label') a.textContent = '와디즈 오픈 예정 (12월)';
+    if (a.dataset.wadiz === 'label') a.textContent = '와디즈 오픈 소식 받기';
   }
 });
 
